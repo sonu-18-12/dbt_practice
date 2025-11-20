@@ -6,14 +6,17 @@
 
 with source_data as (
 
-    select
-        sale_id,
-        customer_id,
-        product_id,
-        sale_date,
-        amount,
-        updated_at
-    from {{ source('raw', 'sales_raw') }}
+    -- example: add a new column for discount
+SELECT
+    sale_id,
+    customer_id,
+    product_id,
+    sale_date,
+    amount,
+    amount * 0.1 AS discount,   -- new feature
+    updated_at
+FROM {{ source('raw', 'sales_raw') }}
+
 
 )
 
